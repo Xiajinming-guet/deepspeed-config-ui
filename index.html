@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeepSpeed 配置生成器</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="appTitle">DeepSpeed 配置生成器</h1>
+    <div class="actions">
+      <select id="langSelect" title="切换界面语言">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+      <input type="text" id="search" placeholder="搜索配置名称或说明..." />
+      <button id="resetBtn" title="重置为默认配置">重置</button>
+      <label class="import-label" id="importLabel" title="从已有 deepspeed.json 导入">
+        导入JSON
+        <input type="file" id="importFile" accept="application/json" />
+      </label>
+      <button id="copyBtn" title="复制 JSON 到剪贴板">复制JSON</button>
+      <button id="downloadBtn" title="下载为 deepspeed.json">下载JSON</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="form-panel" id="formPanel">
+      <!-- 动态渲染的配置分组与字段 -->
+    </section>
+    <aside class="preview-panel">
+      <div class="preview-header">
+        <span id="previewTitle">JSON 预览</span>
+        <small id="validationMsg"></small>
+      </div>
+      <pre id="jsonPreview" class="code"></pre>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <span id="footerTip">提示：悬停问号查看说明；未覆盖的配置可在“自定义条目”添加。</span>
+    <span id="footerRef">
+      参考：<a href="https://www.deepspeed.ai/" target="_blank" rel="noreferrer">DeepSpeed 官网</a>
+    </span>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
